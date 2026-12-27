@@ -64,13 +64,14 @@ function updateExecutableIntegrity(executablePath: string, asarHash: string): bo
 program
     .name("electron-patcher")
     .description("Patch Electron app integrity checks and make changes to JS code.")
-    .version("1.0.0");
+    .version("1.0.1");
 
 program
     .command("extract")
     .description("Extract the app code from the Electron app.")
     .argument("<appPath>", "Path to the Electron app.")
-    .action((appPath: string) => {
+    .argument("[outputPath]", "Directory to extract app code into.")
+    .action((appPath: string, outputPath?: string) => {
         const appAsarPath = findAppAsar(appPath);
         if (!appAsarPath) {
             console.error(chalk.red(`Could not find app.asar for: ${appPath}`));
@@ -78,10 +79,12 @@ program
             return;
         }
 
-        const outputPath = path.join(path.dirname(appAsarPath), "app");
+        const resolvedOutputPath = outputPath
+            ? path.resolve(outputPath)
+            : path.join(path.dirname(appAsarPath), "app");
         try {
-            extractAll(appAsarPath, outputPath);
-            console.log(chalk.green(`Extracted ${appAsarPath} to ${outputPath}`));
+            extractAll(appAsarPath, resolvedOutputPath);
+            console.log(chalk.green(`Extracted ${appAsarPath} to ${resolvedOutputPath}`));
         } catch (error) {
             console.error(chalk.red(`Failed to extract app.asar: ${String(error)}`));
             process.exitCode = 1;

@@ -30,12 +30,21 @@ spaces.
 
 ### Extract an app
 
-This extracts `resources\app.asar` next to the executable into a `resources\app`
-directory:
+By default, this extracts `resources\app.asar` next to the executable into a
+`resources\app` directory:
 
 ```sh
 npm run dev -- extract "C:\path\to\App.exe"
 ```
+
+To choose a different output directory, pass it as the second argument:
+
+```sh
+npm run dev -- extract "C:\path\to\App.exe" "D:\work\App-source"
+```
+
+Relative output paths are resolved from the current working directory. The
+output directory is created if needed.
 
 You can also pass the app directory or the `app.asar` file directly.
 
