@@ -16,16 +16,22 @@
   "bin": {
     "electron-patcher": "./dist/cli.js"
   },
+  "pkg": {
+    "assets": [
+      "node_modules/isolated-vm/prebuilds/win32-x64/isolated-vm.abi127.node"
+    ]
+  },
   "scripts": {
     "dev": "tsx src/cli.ts",
     "build": "tsc",
-    "build:exe": "npm run build && pkg . --targets node22-win-x64 --output dist/electron-patcher.exe",
+    "build:exe": "npm run build && pkg . --sea --targets node22-win-x64 --output dist/electron-patcher.exe && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/remove-exe-icons.ps1 dist/electron-patcher.exe",
     "start": "node dist/cli.js"
   },
   "dependencies": {
     "@electron/asar": "^4.3.4",
     "chalk": "^6.0.1",
-    "commander": "^15.1.0"
+    "commander": "^15.1.0",
+    "webcrack": "^2.16.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
