@@ -1,0 +1,36 @@
+{
+  "name": "electron-patcher",
+  "version": "1.0.0",
+  "description": "Patch electron apps on Windows",
+  "homepage": "https://github.com/danthekidd/electron-patcher#readme",
+  "bugs": {
+    "url": "https://github.com/danthekidd/electron-patcher/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danthekidd/electron-patcher.git"
+  },
+  "license": "GPL-3.0-only",
+  "author": "danthekidd",
+  "type": "module",
+  "bin": {
+    "electron-patcher": "./dist/cli.js"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsc",
+    "build:exe": "npm run build && pkg . --targets node22-win-x64 --output dist/electron-patcher.exe",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.4",
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@yao-pkg/pkg": "^6.27.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
