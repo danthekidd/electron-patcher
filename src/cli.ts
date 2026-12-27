@@ -134,7 +134,7 @@ async function processWithWebcrack(directory: string, failureMessage: string): P
 program
     .name("electron-patcher")
     .description("Patch Electron app integrity checks and make changes to JS code.")
-    .version("1.0.1");
+    .version("1.0.2");
 
 const extractCommand = program
     .command("extract")

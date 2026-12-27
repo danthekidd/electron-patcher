@@ -1,6 +1,6 @@
 {
   "name": "electron-patcher",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Patch electron apps on Windows",
   "homepage": "https://github.com/danthekidd/electron-patcher#readme",
   "bugs": {
