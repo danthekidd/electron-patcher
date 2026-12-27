@@ -13,34 +13,33 @@ their application code in `resources\app.asar`.
 ## Requirements
 
 - Windows
-- Node.js and npm
 
-## Install
+## Download
 
-From the project directory, install the dependencies:
-
-```sh
-npm install
-```
+Download `electron-patcher.exe` from the
+[latest GitHub Release](https://github.com/danthekidd/electron-patcher/releases/latest)
+and save it somewhere convenient. The executable includes Node.js, so you do
+not need to install Node.js or npm to use it.
 
 ## Usage
 
-Commands accept the path to the app executable. Quote paths that contain
-spaces.
+Open PowerShell in the folder containing `electron-patcher.exe`. The examples
+below use `.\electron-patcher.exe`; if it is elsewhere, use its full path.
+Quote paths that contain spaces.
 
 ### Extract an app
 
 By default, this extracts `resources\app.asar` next to the executable into a
 `resources\app` directory:
 
-```sh
-npm run dev -- extract "C:\path\to\App.exe"
+```powershell
+.\electron-patcher.exe extract "C:\path\to\App.exe"
 ```
 
 To choose a different output directory, pass it as the second argument:
 
-```sh
-npm run dev -- extract "C:\path\to\App.exe" "D:\work\App-source"
+```powershell
+.\electron-patcher.exe extract "C:\path\to\App.exe" "D:\work\App-source"
 ```
 
 Relative output paths are resolved from the current working directory. The
@@ -54,8 +53,8 @@ Make your changes in the extracted app directory, then pass that directory to
 `patch`. The command rebuilds `app.asar` and updates the integrity hash in the
 specified executable:
 
-```sh
-npm run dev -- patch "C:\path\to\App.exe" "C:\path\to\resources\app"
+```powershell
+.\electron-patcher.exe patch "C:\path\to\App.exe" "C:\path\to\resources\app"
 ```
 
 ### Update only the integrity hash
@@ -63,32 +62,22 @@ npm run dev -- patch "C:\path\to\App.exe" "C:\path\to\resources\app"
 Omit the patch directory to leave the existing `app.asar` untouched and update
 the executable's hash from that archive:
 
-```sh
-npm run dev -- patch "C:\path\to\App.exe"
+```powershell
+.\electron-patcher.exe patch "C:\path\to\App.exe"
 ```
 
 The patch command modifies only the executable path you provide. It does not
 search for or update other `.exe` files in the app directory.
 
-### Build and run the CLI
+## Build from source
 
 ```sh
+npm install
 npm run build
-npm start -- extract "C:\path\to\App.exe"
-npm start -- patch "C:\path\to\App.exe"
-```
-
-### Build a standalone Windows executable
-
-The executable includes the Node.js runtime and can run without Node.js
-installed on the target machine:
-
-```sh
 npm run build:exe
 ```
 
-The output is `dist\electron-patcher.exe`. Upload this file as a GitHub Release
-asset rather than committing it to the repository.
+The standalone executable is written to `dist\electron-patcher.exe`.
 
 ## ASAR integrity hash
 
