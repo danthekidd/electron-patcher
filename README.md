@@ -105,4 +105,5 @@ from `@electron/asar`'s `getRawHeader()` result.
 
 ## Credits
 
-Made with help from GitHub Copilot.
+- [@electron/asar](https://github.com/electron/asar) for ASAR archive support.
+- GitHub Copilot for help with development.
